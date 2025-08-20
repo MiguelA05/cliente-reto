@@ -1,5 +1,5 @@
 window.APP_CONFIG = {
-  AUTH_URL:   "${AUTH_URL}",
-  API_URL:    "${API_URL}",
-  CLIENT_ID:  "${CLIENT_ID}"
-};
+  AUTH_URL: "http://localhost:8081/realms/master/protocol/openid-connect/token",
+  API_URL: "http://localhost:8082/saludo?nombre=",
+  CLIENT_ID: "account"
+}
