@@ -1,0 +1,8 @@
+:root { font-family: system-ui, Arial, sans-serif; }
+main { max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+h1 { margin-bottom: 1rem; }
+.card { border: 1px solid #ddd; border-radius: 12px; padding: 1rem; margin: 1rem 0; }
+label { display: block; margin: .5rem 0; }
+input { padding: .4rem; width: 100%; max-width: 320px; }
+button { padding: .5rem .8rem; cursor: pointer; margin-top: .5rem; }
+.output { background: #111; color: #eee; padding: .8rem; border-radius: 8px; min-height: 2.5rem; }

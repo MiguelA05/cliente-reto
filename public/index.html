@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Cliente de Autenticación y Saludo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main>
+    <h1>Cliente Web: Token + Saludo</h1>
+
+    <section class="card">
+      <h2>1) Obtener Token</h2>
+      <label>Usuario: <input id="username" placeholder="usuario" /></label>
+      <label>Contraseña: <input id="password" type="password" placeholder="******" /></label>
+      <button id="btnToken">Obtener token</button>
+      <p id="tokenStatus">Sin token</p>
+    </section>
+
+    <section class="card">
+      <h2>2) Llamar /saludo</h2>
+      <label>Nombre: <input id="nombre" placeholder="mario" /></label>
+      <button id="btnSaludo">Invocar saludo</button>
+      <pre id="respuesta" class="output"></pre>
+    </section>
+
+    <section class="card">
+      <h2>Log</h2>
+      <pre id="log" class="output"></pre>
+    </section>
+  </main>
+
+  <!-- Config generado desde variables de entorno -->
+  <script src="./config.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>
