@@ -5,7 +5,7 @@
   const tokenStatusEl = document.getElementById('tokenStatus');
 
   let accessToken = null;
-
+//aa
   const log = (msg, obj) => {
     const line = obj ? `${msg} ${JSON.stringify(obj, null, 2)}` : String(msg);
     console.log(line);
