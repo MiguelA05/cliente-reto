@@ -58,7 +58,7 @@
       const url = `${API_URL}/saludo?nombre=${encodeURIComponent(nombre)}`;
       log('Invocando:', url);
       const r = await fetch(url, {
-        headers: { 'Authorization': `Bearer ${accessToken}` }
+        headers: { 'Authorization': `${accessToken}` }
       });
       const text = await r.text();
       respEl.textContent = `Status: ${r.status}\n${text}`;
