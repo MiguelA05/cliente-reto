@@ -1,38 +1,57 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8" />
-  <title>Cliente de Autenticación y Saludo</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="stylesheet" href="./styles.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cliente Reto Micro</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main>
-    <h1>Cliente Web: Token + Saludo</h1>
+    <div class="container">
+        <h1>Cliente Reto Micro</h1>
+        
+        <div class="section">
+            <h2>1. Obtener Token</h2>
+            <div class="form-group">
+                <label for="username">Usuario:</label>
+                <input type="text" id="username" value="admin" placeholder="admin">
+            </div>
+            <div class="form-group">
+                <label for="password">Contraseña:</label>
+                <input type="password" id="password" value="admin" placeholder="admin">
+            </div>
+            <button id="btnToken">Obtener Token</button>
+            <div id="tokenStatus">Sin token</div>
+        </div>
 
-    <section class="card">
-      <h2>1) Obtener Token</h2>
-      <label>Usuario: <input id="username" placeholder="usuario" /></label>
-      <label>Contraseña: <input id="password" type="password" placeholder="******" /></label>
-      <button id="btnToken">Obtener token</button>
-      <p id="tokenStatus">Sin token</p>
-    </section>
+        <div class="section">
+            <h2>2. Probar Autenticación</h2>
+            <button id="btnTest">Probar Autenticación</button>
+            <div id="testRespuesta"></div>
+        </div>
+        
+        <div class="section">
+            <h2>3. Enviar Saludo</h2>
+            <div class="form-group">
+                <label for="nombre">Nombre:</label>
+                <input type="text" id="nombre" value="admin" placeholder="admin">
+            </div>
+            <button id="btnSaludo">Enviar Saludo</button>
+            <div id="respuesta"></div>
+        </div>
 
-    <section class="card">
-      <h2>2) Llamar /saludo</h2>
-      <label>Nombre: <input id="nombre" placeholder="mario" /></label>
-      <button id="btnSaludo">Invocar saludo</button>
-      <pre id="respuesta" class="output"></pre>
-    </section>
+        <div class="section">
+            <h2>4. Utilidades</h2>
+            <button id="btnLimpiar">Limpiar Log</button>
+        </div>
 
-    <section class="card">
-      <h2>Log</h2>
-      <pre id="log" class="output"></pre>
-    </section>
-  </main>
+        <div class="section">
+            <h2>Logs</h2>
+            <pre id="log"></pre>
+        </div>
+    </div>
 
-  <!-- Config generado desde variables de entorno -->
-  <script src="./config.js"></script>
-  <script src="./main.js"></script>
+    <script src="config.js"></script>
+    <script src="main.js"></script>
 </body>
 </html>
