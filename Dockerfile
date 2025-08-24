@@ -1,18 +1,23 @@
 # Imagen base con Nginx (servidor web)
 FROM nginx:alpine
 
-# Elimina configuración por defecto (opcional)
+# Limpiar contenido por defecto
 RUN rm -rf /usr/share/nginx/html/*
 
+# Eliminar configuración por defecto de nginx
+RUN rm -f /etc/nginx/conf.d/default.conf
 
-# Copia tu frontend (HTML, CSS, JS) al directorio público de Nginx
+# Copiar archivos del frontend
 COPY public/ /usr/share/nginx/html
 
-# Ajusta permisos para evitar errores de Forbidden
+# Copiar configuración personalizada de nginx
+COPY nginx.conf /etc/nginx/nginx.conf
+
+# Dar permisos de ejecución
 RUN chmod -R 755 /usr/share/nginx/html
 
-# Expone el puerto 80 para acceder al frontend
+# Exponer puerto 80
 EXPOSE 80
 
-# Comando de inicio de Nginx
+# Comando por defecto
 CMD ["nginx", "-g", "daemon off;"]
