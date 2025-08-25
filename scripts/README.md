@@ -2,207 +2,334 @@
 
 ## 📋 Descripción
 
-Esta carpeta contiene todos los scripts de automatización para gestionar el proyecto **Reto Micro**. Los scripts están diseñados para funcionar en múltiples plataformas y automatizar tareas comunes.
+Esta carpeta contiene todos los scripts de automatización para gestionar el proyecto **Reto Micro**. Los scripts están organizados por funcionalidad y diseñados para funcionar en múltiples plataformas.
 
-## 🚀 Scripts de Inicio de Servicios
+**🎉 ESTADO ACTUAL: SCRIPTS CONSOLIDADOS Y FUNCIONANDO**
 
-### **Windows PowerShell (Recomendado)**
-- **Archivo**: `start-services.ps1`
-- **Uso**: `.\start-services.ps1`
-- **Características**:
-  - Parámetros avanzados (`-SkipCleanup`, `-SkipKeycloakConfig`, `-Verbose`)
-  - Manejo robusto de errores
-  - Logs detallados
-  - Verificación de requisitos
+## 🚀 Scripts de Gestión de Servicios
 
-### **Windows CMD**
-- **Archivo**: `start-services.bat`
-- **Uso**: `start-services.bat`
-- **Características**:
-  - Comandos básicos de Docker
-  - Configuración automática de Keycloak
-  - Verificación de servicios
+### **Script Maestro (Recomendado)**
 
-### **Linux/macOS**
-- **Archivo**: `start-services.sh`
-- **Uso**: `./start-services.sh`
-- **Características**:
-  - Detección automática de plataforma
-  - Permisos de ejecución automáticos
-  - Comandos multiplataforma
+| Plataforma | Archivo | Uso | Características |
+|------------|---------|-----|-----------------|
+| **Windows CMD** | `manage-services.bat` | `.\manage-services.bat <acción>` | ✅ **SCRIPT MAESTRO** - Todas las operaciones desde un punto |
+| **Linux/macOS** | `manage-services.sh` | `./manage-services.sh <acción>` | ✅ **SCRIPT MAESTRO** - Versión Bash equivalente |
 
-## 🛑 Scripts de Parada de Servicios
+**Acciones disponibles en el script maestro:**
+- `start` - Iniciar todos los servicios ✅ **FUNCIONANDO**
+- `stop` - Detener todos los servicios ✅ **FUNCIONANDO**
+- `restart` - Reiniciar todos los servicios ✅ **FUNCIONANDO**
+- `status` - Mostrar estado de los servicios ✅ **FUNCIONANDO**
+- `verify` - Verificar sistema completo ✅ **FUNCIONANDO**
+- `configure` - Configurar Keycloak ✅ **FUNCIONANDO**
+- `logs` - Mostrar logs de servicios ✅ **FUNCIONANDO**
+- `clean` - Limpiar recursos Docker ✅ **FUNCIONANDO**
 
-### **Windows PowerShell**
-- **Archivo**: `stop-services.ps1`
-- **Uso**: `.\stop-services.ps1`
-- **Características**:
-  - Parada limpia de todos los servicios
-  - Limpieza de contenedores e imágenes
-  - Logs de operación
+### **Script de Inicio Rápido**
 
-### **Windows CMD**
-- **Archivo**: `stop-services.bat`
-- **Uso**: `stop-services.bat`
-- **Características**:
-  - Parada básica de servicios
-  - Limpieza de contenedores
+| Plataforma | Archivo | Uso | Características |
+|------------|---------|-----|-----------------|
+| **Windows CMD** | `quick-start.bat` | `.\quick-start.bat` | ✅ **INICIO RÁPIDO** - Para usuarios nuevos |
+| **Linux/macOS** | `quick-start.sh` | `./quick-start.sh` | ✅ **INICIO RÁPIDO** - Versión Bash equivalente |
 
-### **Linux/macOS**
-- **Archivo**: `stop-services.sh`
-- **Uso**: `./stop-services.sh`
-- **Características**:
-  - Parada completa de servicios
-  - Limpieza del sistema
+### **Scripts Especializados**
+
+| Archivo | Propósito | Uso | Características |
+|---------|-----------|-----|-----------------|
+| `configure-keycloak-fixed.ps1` | **Configuración automática de Keycloak** | `.\configure-keycloak-fixed.ps1` | ✅ **RECOMENDADO** - Configuración completa |
 
 ## 🔧 Scripts de Configuración
 
-### **Configuración de Keycloak (PowerShell)**
-- **Archivo**: `configure-keycloak-fixed.ps1`
-- **Uso**: `.\configure-keycloak-fixed.ps1`
-- **Propósito**: Configuración automática completa de Keycloak
-- **Funcionalidades**:
-  - Creación del realm `reto-micro`
-  - Creación del cliente `spring-backend`
-  - Creación del usuario `admin` con contraseña `admin`
-  - Asignación de roles
-  - Configuración de direct access grants
+### **Keycloak**
 
-### **Configuración de Keycloak (Original)**
-- **Archivo**: `configure-keycloak.ps1`
-- **Uso**: `.\configure-keycloak.ps1`
-- **Propósito**: Script original de configuración
-- **Nota**: Mantenido para referencia histórica
+| Archivo | Propósito | Uso | Estado |
+|---------|-----------|-----|--------|
+| `configure-keycloak-fixed.ps1` | **Configuración automática completa** | `.\configure-keycloak-fixed.ps1` | ✅ **RECOMENDADO** |
 
-## 🎯 Casos de Uso
+**Funcionalidades del script:**
+- ✅ Creación del realm `reto-micro`
+- ✅ Creación del cliente `spring-backend`
+- ✅ Creación del usuario `admin` con contraseña `admin`
+- ✅ Asignación de roles y permisos
+- ✅ Configuración de direct access grants
 
-### **Desarrollo Diario**
-```powershell
+## 🔍 Scripts de Verificación
+
+### **Verificación del Sistema**
+
+| Archivo | Propósito | Uso | Características |
+|---------|-----------|-----|-----------------|
+| `manage-services.*` | **Verificación completa del sistema** | `.\manage-services.bat verify` | ✅ **CONSOLIDADO** - Verifica proyecto, servicios y persistencia |
+
+## 🎯 Casos de Uso Recomendados
+
+### **🚀 Uso del Script Maestro (Recomendado)**
+
+#### **Windows CMD**
+```cmd
 cd scripts
-.\start-services.ps1 -SkipCleanup  # Inicio rápido sin limpieza
-# ... desarrollo ...
-.\stop-services.ps1                 # Parada al final del día
-```
 
-### **Debugging y Testing**
-```powershell
-cd scripts
-.\start-services.ps1                # Inicio completo con limpieza
-# ... debugging ...
-.\stop-services.ps1                 # Limpieza completa
-```
+# Inicio completo del sistema
+.\manage-services.bat start
 
-### **Presentación/Demo**
-```powershell
-cd scripts
-.\start-services.ps1                # Inicio limpio y completo
-# ... demo ...
-# Verificar estado: docker-compose -f ../deployment/compose.yaml ps
-```
+# Verificar estado
+.\manage-services.bat status
 
-### **Configuración Inicial**
-```powershell
-cd scripts
-.\start-services.ps1                # Iniciar servicios
-Start-Sleep -Seconds 180           # Esperar inicialización de Keycloak
-.\configure-keycloak-fixed.ps1     # Configurar Keycloak
-```
+# Configurar Keycloak (después de esperar 2-3 min)
+.\manage-services.bat configure
 
-## ⚙️ Parámetros de Scripts PowerShell
-
-### **start-services.ps1**
-
-| Parámetro | Descripción | Valor por Defecto |
-|-----------|-------------|-------------------|
-| `-SkipCleanup` | No limpiar contenedores existentes | `$false` |
-| `-SkipKeycloakConfig` | No ejecutar configuración de Keycloak | `$false` |
-| `-Verbose` | Mostrar logs detallados | `$false` |
-
-### **Ejemplos de Uso**
-```powershell
-# Inicio básico
-.\start-services.ps1
-
-# Inicio rápido sin limpieza
-.\start-services.ps1 -SkipCleanup
-
-# Solo servicios, sin configuración de Keycloak
-.\start-services.ps1 -SkipKeycloakConfig
-
-# Con logs detallados
-.\start-services.ps1 -Verbose
-
-# Combinación de parámetros
-.\start-services.ps1 -SkipCleanup -Verbose
-```
-
-## 🔍 Verificación de Scripts
-
-### **Verificar Estado de Servicios**
-```powershell
-# Después de ejecutar start-services.ps1
-docker-compose -f ../deployment/compose.yaml ps
+# Verificar sistema completo
+.\manage-services.bat verify
 
 # Ver logs en tiempo real
-docker-compose -f ../deployment/compose.yaml logs -f
+.\manage-services.bat logs
+
+# Parada al final del día
+.\manage-services.bat stop
 ```
 
-### **Verificar Configuración de Keycloak**
-```powershell
-# Después de ejecutar configure-keycloak-fixed.ps1
-Invoke-WebRequest -Uri "http://localhost:8081/realms/reto-micro" -UseBasicParsing
+#### **Linux/macOS**
+```bash
+cd scripts
+
+# Inicio completo del sistema
+./manage-services.sh start
+
+# Verificar estado
+./manage-services.sh status
+
+# Configurar Keycloak (después de esperar 2-3 min)
+./manage-services.sh configure
+
+# Verificar sistema completo
+./manage-services.sh verify
+
+# Ver logs en tiempo real
+./manage-services.sh logs
+
+# Parada al final del día
+./manage-services.sh stop
 ```
+
+### **⚡ Inicio Rápido para Usuarios Nuevos**
+
+#### **Windows CMD**
+```cmd
+cd scripts
+.\quick-start.bat  # Inicia todo automáticamente
+```
+
+#### **Linux/macOS**
+```bash
+cd scripts
+./quick-start.sh  # Inicia todo automáticamente
+```
+
+### **🔧 Desarrollo Diario (Script Maestro)**
+```cmd
+# Windows CMD
+cd scripts
+.\manage-services.bat start    # Inicio completo
+# ... desarrollo ...
+.\manage-services.bat stop     # Parada al final del día
+
+# Linux/macOS
+cd scripts
+./manage-services.sh start     # Inicio completo
+# ... desarrollo ...
+./manage-services.sh stop      # Parada al final del día
+```
+
+### **🐛 Debugging y Testing**
+```cmd
+# Windows CMD
+cd scripts
+.\manage-services.bat start         # Inicio completo con limpieza
+# ... debugging ...
+.\manage-services.bat verify        # Verificar sistema completo
+.\manage-services.bat logs          # Ver logs para debugging
+.\manage-services.bat stop          # Parada completa
+
+# Linux/macOS
+cd scripts
+./manage-services.sh start          # Inicio completo con limpieza
+# ... debugging ...
+./manage-services.sh verify         # Verificar sistema completo
+./manage-services.sh logs           # Ver logs para debugging
+./manage-services.sh stop           # Parada completa
+```
+
+### **🎯 Presentación/Demo**
+```cmd
+# Windows CMD
+cd scripts
+.\manage-services.bat start         # Inicio limpio y completo
+# ... demo ...
+.\manage-services.bat verify        # Verificar que todo funciona
+.\manage-services.bat status        # Mostrar estado final
+
+# Linux/macOS
+cd scripts
+./manage-services.sh start          # Inicio limpio y completo
+# ... demo ...
+./manage-services.sh verify         # Verificar que todo funciona
+./manage-services.sh status         # Mostrar estado final
+```
+
+### **⚙️ Configuración Inicial**
+```cmd
+# Windows CMD
+cd scripts
+.\manage-services.bat start         # Iniciar servicios
+# Esperar 2-3 minutos para Keycloak
+.\manage-services.bat configure     # Configurar Keycloak
+.\manage-services.bat verify        # Verificar sistema completo
+
+# Linux/macOS
+cd scripts
+./manage-services.sh start          # Iniciar servicios
+# Esperar 2-3 minutos para Keycloak
+./manage-services.sh configure      # Configurar Keycloak
+./manage-services.sh verify         # Verificar sistema completo
+```
+
+## 📋 Parámetros de Scripts
+
+### **Script Maestro (Todas las Plataformas)**
+
+#### **CMD: manage-services.bat**
+```cmd
+.\manage-services.bat <acción>
+
+Acciones:
+  start     - Iniciar todos los servicios
+  stop      - Detener todos los servicios
+  restart   - Reiniciar todos los servicios
+  status    - Mostrar estado de los servicios
+  verify    - Verificar sistema completo
+  configure - Configurar Keycloak
+  logs      - Mostrar logs de servicios
+  clean     - Limpiar recursos Docker
+
+Ejemplos:
+  .\manage-services.bat start
+  .\manage-services.bat verify
+  .\manage-services.bat configure
+  .\manage-services.bat help
+```
+
+#### **Bash: manage-services.sh**
+```bash
+./manage-services.sh <acción>
+
+Acciones:
+  start     - Iniciar todos los servicios
+  stop      - Detener todos los servicios
+  restart   - Reiniciar todos los servicios
+  status    - Mostrar estado de los servicios
+  verify    - Verificar sistema completo
+  configure - Configurar Keycloak
+  logs      - Mostrar logs de servicios
+  clean     - Limpiar recursos Docker
+
+Ejemplos:
+  ./manage-services.sh start
+  ./manage-services.sh verify
+  ./manage-services.sh configure
+  ./manage-services.sh help
+```
+
+### **Script de Inicio Rápido (Todas las Plataformas)**
+
+#### **CMD: quick-start.bat**
+```cmd
+.\quick-start.bat
+
+# No requiere parámetros - inicio automático completo
+```
+
+#### **Bash: quick-start.sh**
+```bash
+./quick-start.sh
+
+# No requiere parámetros - inicio automático completo
+```
+
+## 🔗 Enlaces Relacionados
+
+- **Documentación principal**: `../docs/README.md`
+- **Estructura del proyecto**: `../docs/PROJECT_STRUCTURE.md`
+- **Configuración de despliegue**: `../deployment/README.md`
+- **Guía de Keycloak**: `../docs/KEYCLOAK_SETUP.md`
 
 ## 🚨 Solución de Problemas
 
-### **Script no se ejecuta**
-- **Verificar permisos**: Ejecutar PowerShell como administrador
-- **Verificar política de ejecución**: `Get-ExecutionPolicy`
-- **Cambiar política**: `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`
+### **Error: "Docker no está instalado"**
+```cmd
+# Verificar Docker Desktop
+docker --version
+docker-compose --version
 
-### **Error de Docker**
-- **Verificar Docker Desktop**: Asegurar que esté ejecutándose
-- **Verificar Docker Compose**: `docker-compose --version`
-- **Reiniciar Docker**: Reiniciar Docker Desktop
+# Si no está instalado, descargar desde: https://www.docker.com/products/docker-desktop
+```
 
-### **Error de configuración de Keycloak**
-- **Verificar que Keycloak esté listo**: Esperar 2-3 minutos después del inicio
-- **Verificar logs**: `docker-compose -f ../deployment/compose.yaml logs keycloak`
-- **Reintentar**: Ejecutar script nuevamente
+### **Error: "Puertos ocupados"**
+```cmd
+# Verificar puertos en uso
+netstat -an | findstr "80\|8081\|8083\|5433"
 
-## 📊 Comparación de Scripts
+# Detener servicios y limpiar
+.\manage-services.bat stop
+```
 
-| Característica | PowerShell | CMD | Bash |
-|----------------|------------|-----|------|
-| **Parámetros avanzados** | ✅ | ❌ | ❌ |
-| **Manejo de errores** | ✅ | ❌ | ❌ |
-| **Logs detallados** | ✅ | ❌ | ❌ |
-| **Multiplataforma** | ❌ | ❌ | ✅ |
-| **Configuración automática** | ✅ | ✅ | ✅ |
+### **Error: "Keycloak no responde"**
+```cmd
+# Esperar más tiempo para Keycloak
+timeout /t 120
 
-## 🔄 Mantenimiento de Scripts
+# Verificar logs
+.\manage-services.bat logs
+```
 
-### **Cuándo Actualizar**
-- **Nuevos servicios**: Agregar a scripts de inicio/parada
-- **Cambios en configuración**: Actualizar scripts de configuración
-- **Mejoras en funcionalidad**: Agregar nuevos parámetros
-- **Corrección de bugs**: Resolver problemas identificados
+## 📝 Notas de Desarrollo
 
-### **Cómo Actualizar**
-1. **Probar cambios** en entorno de desarrollo
-2. **Actualizar documentación** correspondiente
-3. **Verificar compatibilidad** multiplataforma
-4. **Actualizar este README** si es necesario
+### **Requisitos del Sistema**
+- **Docker Desktop**: Debe estar ejecutándose ✅ **VERIFICADO**
+- **Puertos**: 80 (Backend), 8081 (Keycloak), 8083 (Frontend), 5433 (PostgreSQL) ✅ **VERIFICADO**
+- **Red**: Los servicios se comunican a través de `microservices-network` ✅ **FUNCIONANDO**
 
-## 🎉 Estado de los Scripts
+### **Compatibilidad de Plataformas**
+- **Windows CMD**: Funcionalidad básica equivalente, sin parámetros avanzados ✅ **FUNCIONANDO**
+- **Linux/macOS**: Funcionalidad completa en entornos Unix/Linux ✅ **FUNCIONANDO**
 
-**✅ SCRIPTS COMPLETAMENTE FUNCIONALES**
+### **Recomendaciones por Plataforma**
+- **Windows**: Usar `manage-services.bat` para funcionalidad completa ✅ **RECOMENDADO**
+- **Linux/macOS**: Usar `manage-services.sh` para funcionalidad completa ✅ **RECOMENDADO**
+- **WSL**: Los scripts `.sh` funcionan perfectamente en Windows Subsystem for Linux ✅ **COMPATIBLE**
 
-- **Cobertura**: 100% de tareas automatizadas
-- **Plataformas**: Windows, Linux, macOS
-- **Funcionalidad**: Inicio, parada y configuración
-- **Mantenimiento**: Actualización regular programada
+### **Diferencias entre Plataformas**
+- **CMD/Bash**: Funcionalidad básica, sin parámetros avanzados, manejo simple de errores ✅ **IMPLEMENTADO**
+- **Verificación de endpoints**: Disponible en ambas plataformas ✅ **FUNCIONANDO**
+- **Configuración de Keycloak**: Funcionalidad completa en todas las plataformas ✅ **FUNCIONANDO**
+
+## 🎉 **ESTADO ACTUAL: SCRIPTS CONSOLIDADOS Y FUNCIONANDO**
+
+### **✅ Scripts Verificados y Funcionando:**
+
+| Script | Plataforma | Estado | Funcionalidad |
+|--------|------------|---------|---------------|
+| **manage-services.bat** | Windows CMD | ✅ **FUNCIONANDO** | Todas las operaciones |
+| **manage-services.sh** | Linux/macOS | ✅ **FUNCIONANDO** | Todas las operaciones |
+| **quick-start.bat** | Windows CMD | ✅ **FUNCIONANDO** | Inicio rápido |
+| **quick-start.sh** | Linux/macOS | ✅ **FUNCIONANDO** | Inicio rápido |
+
+### **✅ Funcionalidades Verificadas:**
+- **Inicio/parada de servicios**: Funcionando correctamente
+- **Configuración de Keycloak**: Automática y verificada
+- **Verificación del sistema**: Completa y operativa
+- **Gestión de logs**: Acceso a todos los servicios
+- **Limpieza de recursos**: Docker y contenedores
 
 ---
 
-**📝 Nota**: Los scripts PowerShell ofrecen la funcionalidad más avanzada. Para usuarios de Windows, se recomienda usar PowerShell en lugar de CMD. Los scripts Bash son ideales para entornos Unix/Linux.
+**📚 Para más información sobre el sistema completo, consulta `../README.md`**
