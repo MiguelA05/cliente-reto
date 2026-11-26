@@ -1,10 +1,15 @@
 # 🚀 Reto Micro - Sistema de Microservicios con Autenticación JWT y Persistencia
 
+## Dependencias del entorno local
+
+Este repositorio contiene el [cliente web](public/index.html), la configuración de Nginx y la composición del entorno. Antes de arrancarlo, comprueba [compose.yaml](compose.yaml): el frontend se construye desde esta carpeta, pero el servicio backend usa el contexto relativo `../backend-taller1-micro`. Debes disponer de ese proyecto en la carpeta vecina, incluido su Dockerfile.
+
+Ejecuta `docker compose config --services` para revisar los servicios definidos. Con los contextos de compilación disponibles, sigue el inicio rápido y completa un login desde el cliente. La obtención de un token comprueba la autenticación; una operación protegida posterior permite comprobar también el proxy y la API.
+
 ## 📋 Descripción del Proyecto
 
 Sistema completo de microservicios que implementa autenticación JWT usando **Keycloak**, **Spring Boot** con **persistencia en PostgreSQL**, y un **frontend moderno** con proxy Nginx. El proyecto demuestra una arquitectura de microservicios completa con trazabilidad end-to-end y almacenamiento persistente de datos.
 
-**🎉 ESTADO ACTUAL: SISTEMA COMPLETAMENTE FUNCIONAL Y VERIFICADO**
 
 ## 🏗️ Arquitectura del Sistema
 
@@ -20,10 +25,10 @@ Sistema completo de microservicios que implementa autenticación JWT usando **Ke
 
 ### **Componentes Principales:**
 
-1. **🔐 Keycloak (Puerto 8081)**: Servidor de autenticación y autorización ✅ **FUNCIONANDO**
-2. **⚙️ Backend (Puerto 80)**: API REST con Spring Boot, autenticación JWT y persistencia JPA ✅ **FUNCIONANDO**
-3. **🗄️ PostgreSQL (Puerto 5433)**: Base de datos para almacenar accesos y datos del sistema ✅ **FUNCIONANDO**
-4. **🌐 Frontend (Puerto 8083)**: Interfaz web con proxy Nginx para evitar CORS ✅ **FUNCIONANDO**
+1. **🔐 Keycloak (Puerto 8081)**: Servidor de autenticación y autorización Servicio esperado
+2. **⚙️ Backend (Puerto 80)**: API REST con Spring Boot, autenticación JWT y persistencia JPA Servicio esperado
+3. **🗄️ PostgreSQL (Puerto 5433)**: Base de datos para almacenar accesos y datos del sistema Servicio esperado
+4. **🌐 Frontend (Puerto 8083)**: Interfaz web con proxy Nginx para evitar CORS Servicio esperado
 
 ### **Funcionalidades de Persistencia Implementadas:**
 
@@ -87,7 +92,7 @@ ClienteReto/
 - **`deployment/`**: Todo lo relacionado con Docker y despliegue ✅ **IMPLEMENTADO**
 - **`scripts/`**: Automatización y gestión de servicios ✅ **CONSOLIDADO**
 - **`docs/`**: Documentación técnica separada del código ✅ **ORGANIZADO**
-- **`public/`**: Aplicación frontend pura ✅ **FUNCIONANDO**
+- **`public/`**: Aplicación frontend pura Servicio esperado
 
 #### **2. Proxy Nginx para Evitar CORS**
 - **Problema**: Los navegadores bloquean peticiones cross-origin
@@ -100,9 +105,9 @@ ClienteReto/
 - **Beneficio**: Configuración reproducible y consistente
 
 #### **4. Scripts Multiplataforma Consolidados**
-- **Windows CMD**: Scripts `.bat` consolidados en `manage-services.bat` ✅ **FUNCIONANDO**
-- **Linux/macOS**: Scripts `.sh` consolidados en `manage-services.sh` ✅ **FUNCIONANDO**
-- **PowerShell**: Scripts `.ps1` especializados para configuración ✅ **FUNCIONANDO**
+- **Windows CMD**: Scripts `.bat` consolidados en `manage-services.bat` Servicio esperado
+- **Linux/macOS**: Scripts `.sh` consolidados en `manage-services.sh` Servicio esperado
+- **PowerShell**: Scripts `.ps1` especializados para configuración Servicio esperado
 
 ## 🚀 Inicio Rápido
 
@@ -174,10 +179,10 @@ cd scripts
 
 | Servicio | URL | Descripción | Estado |
 |----------|-----|-------------|---------|
-| **Frontend** | http://localhost:8083 | Interfaz de usuario principal | ✅ **FUNCIONANDO** |
-| **Backend API** | http://localhost | API REST protegida | ✅ **FUNCIONANDO** |
-| **Keycloak Admin** | http://localhost:8081 | Panel de administración | ✅ **FUNCIONANDO** |
-| **PostgreSQL** | localhost:5433 | Base de datos | ✅ **FUNCIONANDO** |
+| **Frontend** | http://localhost:8083 | Interfaz de usuario principal | Servicio esperado |
+| **Backend API** | http://localhost | API REST protegida | Servicio esperado |
+| **Keycloak Admin** | http://localhost:8081 | Panel de administración | Servicio esperado |
+| **PostgreSQL** | localhost:5433 | Base de datos | Servicio esperado |
 
 ## 🔑 Credenciales de Prueba
 
@@ -198,8 +203,8 @@ cd scripts
 4. **✅ Limpiar Logs**: Reiniciar estado de la aplicación
 
 ### **Endpoints Disponibles:**
-- **`/health`**: Verificación de estado del backend ✅ **FUNCIONANDO**
-- **`/api/saludo?nombre=admin`**: Endpoint protegido que valida el usuario ✅ **FUNCIONANDO**
+- **`/health`**: Verificación de estado del backend Servicio esperado
+- **`/api/saludo?nombre=admin`**: Endpoint protegido que valida el usuario Servicio esperado
 
 ## 🛠️ Comandos de Mantenimiento
 
@@ -289,9 +294,9 @@ cd ClienteReto/scripts
 - **`docs/KEYCLOAK_CORS_SETUP.md`**: Configuración de CORS
 
 ### **Scripts de Gestión Consolidados:**
-- **`scripts/manage-services.*`**: Scripts maestros para todas las operaciones ✅ **FUNCIONANDO**
-- **`scripts/quick-start.*`**: Inicio rápido de todos los servicios ✅ **FUNCIONANDO**
-- **`scripts/configure-keycloak-*.ps1`**: Configuración de Keycloak ✅ **FUNCIONANDO**
+- **`scripts/manage-services.*`**: Scripts maestros para todas las operaciones Servicio esperado
+- **`scripts/quick-start.*`**: Inicio rápido de todos los servicios Servicio esperado
+- **`scripts/configure-keycloak-*.ps1`**: Configuración de Keycloak Servicio esperado
 
 ## 🎯 Casos de Uso
 
@@ -380,7 +385,7 @@ cd scripts
 | Servicio | Puerto | Estado | URL |
 |----------|--------|---------|-----|
 | **Backend** | 80 | ✅ **Saludable** | http://localhost |
-| **Frontend** | 8083 | ✅ **Funcionando** | http://localhost:8083 |
+| **Frontend** | 8083 | Servicio esperado | http://localhost:8083 |
 | **Keycloak** | 8081 | ✅ **Configurado** | http://localhost:8081 |
 | **PostgreSQL** | 5433 | ✅ **Saludable** | localhost:5433 |
 
